@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 2,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784189935.715277,
+            "stop": 1784189935.7245908
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.000301874999999896,
+                "start": 1784189935.7184787,
+                "stop": 1784189935.7188873,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_is_valid_json",
+                "status": "passed",
+                "duration": 0.0002208330000001979,
+                "start": 1784189935.7189496,
+                "stop": 1784189935.7192435,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00032100100000054255,
+                "start": 1784189935.7192922,
+                "stop": 1784189935.72275,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests():\n        \"\"\"total_requests must equal 6.\"\"\"\n        data = _load()\n>       assert data.get(\"total_requests\") == 6, (\n            f\"expected total_requests=6, got {data.get('total_requests')}\"\n        )\nE       AssertionError: expected total_requests=6, got 999\nE       assert 999 == 6\nE        +  where 999 = <built-in method get of dict object at 0xffffba60fdc0>('total_requests')\nE        +    where <built-in method get of dict object at 0xffffba60fdc0> = {'top_path': '/wrong', 'total_requests': 999, 'unique_ips': 990}.get\n\n/tests/test_outputs.py:22: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00028079300000039,
+                "start": 1784189935.722817,
+                "stop": 1784189935.7236476,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_unique_ips():\n        \"\"\"unique_ips must equal 3.\"\"\"\n        data = _load()\n>       assert data.get(\"unique_ips\") == 3, (\n            f\"expected unique_ips=3, got {data.get('unique_ips')}\"\n        )\nE       AssertionError: expected unique_ips=3, got 990\nE       assert 990 == 3\nE        +  where 990 = <built-in method get of dict object at 0xffffba65f6c0>('unique_ips')\nE        +    where <built-in method get of dict object at 0xffffba65f6c0> = {'top_path': '/wrong', 'total_requests': 999, 'unique_ips': 990}.get\n\n/tests/test_outputs.py:30: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_top_path",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0002953319999998705,
+                "start": 1784189935.723702,
+                "stop": 1784189935.7245078,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_top_path():\n        \"\"\"top_path must be /index.html (3 hits).\"\"\"\n        data = _load()\n>       assert data.get(\"top_path\") == \"/index.html\", (\n            f\"expected top_path='/index.html', got {data.get('top_path')}\"\n        )\nE       AssertionError: expected top_path='/index.html', got /wrong\nE       assert '/wrong' == '/index.html'\nE         \nE         - /index.html\nE         + /wrong\n\n/tests/test_outputs.py:38: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -38,3 +38,4 @@ def test_top_path():
     data = _load()
     assert data.get("top_path") == "/index.html", (
         f"expected top_path='/index.html', got {data.get('top_path')}"
+    )

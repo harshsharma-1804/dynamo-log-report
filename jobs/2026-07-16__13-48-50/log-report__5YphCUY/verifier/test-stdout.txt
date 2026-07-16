@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py ..FFF                                           [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """total_requests must equal 6."""
+        data = _load()
+>       assert data.get("total_requests") == 6, (
+            f"expected total_requests=6, got {data.get('total_requests')}"
+        )
+E       AssertionError: expected total_requests=6, got 999
+E       assert 999 == 6
+E        +  where 999 = <built-in method get of dict object at 0xffffba60fdc0>('total_requests')
+E        +    where <built-in method get of dict object at 0xffffba60fdc0> = {'top_path': '/wrong', 'total_requests': 999, 'unique_ips': 990}.get
+
+/tests/test_outputs.py:22: AssertionError
+_______________________________ test_unique_ips ________________________________
+
+    def test_unique_ips():
+        """unique_ips must equal 3."""
+        data = _load()
+>       assert data.get("unique_ips") == 3, (
+            f"expected unique_ips=3, got {data.get('unique_ips')}"
+        )
+E       AssertionError: expected unique_ips=3, got 990
+E       assert 990 == 3
+E        +  where 990 = <built-in method get of dict object at 0xffffba65f6c0>('unique_ips')
+E        +    where <built-in method get of dict object at 0xffffba65f6c0> = {'top_path': '/wrong', 'total_requests': 999, 'unique_ips': 990}.get
+
+/tests/test_outputs.py:30: AssertionError
+________________________________ test_top_path _________________________________
+
+    def test_top_path():
+        """top_path must be /index.html (3 hits)."""
+        data = _load()
+>       assert data.get("top_path") == "/index.html", (
+            f"expected top_path='/index.html', got {data.get('top_path')}"
+        )
+E       AssertionError: expected top_path='/index.html', got /wrong
+E       assert '/wrong' == '/index.html'
+E         
+E         - /index.html
+E         + /wrong
+
+/tests/test_outputs.py:38: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_is_valid_json
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: expect...
+FAILED ../tests/test_outputs.py::test_unique_ips - AssertionError: expected u...
+FAILED ../tests/test_outputs.py::test_top_path - AssertionError: expected top...
+========================= 3 failed, 2 passed in 0.01s ==========================
